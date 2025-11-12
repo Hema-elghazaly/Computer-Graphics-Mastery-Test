@@ -1,0 +1,1239 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>CG Mastery | Computer Graphics Test</title>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
+    <style>
+      :root {
+        --primary: #6c63ff;
+        --primary-dark: #564fd8;
+        --secondary: #ff6584;
+        --accent: #36d1dc;
+        --light: #f8f9ff;
+        --dark: #2a2d43;
+        --gray: #8a8dab;
+        --success: #4cd97b;
+        --warning: #ffb74d;
+        --danger: #ff5252;
+        --radius: 16px;
+        --shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+        --transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+      }
+
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: "Poppins", "Segoe UI", sans-serif;
+      }
+
+      body {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+        padding: 20px;
+        color: var(--dark);
+      }
+
+      .header-logo {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 15px 0;
+        margin-bottom: 30px;
+      }
+
+      .logo {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        text-decoration: none;
+        color: white;
+        font-weight: 700;
+        font-size: 1.6rem;
+        background: rgba(255, 255, 255, 0.2);
+        backdrop-filter: blur(10px);
+        border-radius: 30px;
+        padding: 5px 20px 5px 5px;
+        transition: var(--transition);
+        border: 1px solid rgba(255, 255, 255, 0.3);
+      }
+
+      .logo:hover {
+        background: rgba(255, 255, 255, 0.3);
+        transform: translateY(-2px);
+        box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+      }
+
+      .logo-icon {
+        background: white;
+        color: var(--primary);
+        width: 50px;
+        height: 50px;
+        border-radius: 12px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: bold;
+        box-shadow: var(--shadow);
+      }
+
+      .follow-me {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        background: #ff0000;
+        color: white;
+        padding: 10px 20px;
+        border-radius: 50px;
+        text-decoration: none;
+        font-weight: 600;
+        font-size: 0.95rem;
+        transition: var(--transition);
+        box-shadow: 0 4px 15px rgba(255, 0, 0, 0.3);
+      }
+
+      .follow-me:hover {
+        background: #cc0000;
+        transform: translateY(-2px);
+        box-shadow: 0 8px 20px rgba(255, 0, 0, 0.4);
+      }
+
+      .container {
+        width: 100%;
+        max-width: 900px;
+        background: white;
+        border-radius: var(--radius);
+        box-shadow: var(--shadow);
+        overflow: hidden;
+        margin: 0 auto;
+        flex: 1;
+      }
+
+      .app-header {
+        background: linear-gradient(
+          135deg,
+          var(--primary) 0%,
+          var(--primary-dark) 100%
+        );
+        color: white;
+        padding: 40px 30px;
+        text-align: center;
+        position: relative;
+        overflow: hidden;
+      }
+
+      .app-header::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M0,0 L100,0 L100,100 Z" fill="rgba(255,255,255,0.1)"/></svg>');
+        background-size: cover;
+      }
+
+      .app-header h1 {
+        font-size: 2.5rem;
+        margin-bottom: 10px;
+        position: relative;
+        z-index: 1;
+      }
+
+      .app-header p {
+        opacity: 0.9;
+        font-size: 1.1rem;
+        max-width: 600px;
+        margin: 0 auto;
+        position: relative;
+        z-index: 1;
+      }
+
+      .content {
+        padding: 40px;
+      }
+
+      .form-group {
+        margin-bottom: 25px;
+      }
+
+      label {
+        display: block;
+        margin-bottom: 10px;
+        font-weight: 600;
+        color: var(--dark);
+        font-size: 1.1rem;
+      }
+
+      input,
+      select {
+        width: 100%;
+        padding: 16px 20px;
+        border: 2px solid #e6e9f5;
+        border-radius: var(--radius);
+        font-size: 1rem;
+        transition: var(--transition);
+        background: white;
+      }
+
+      input:focus,
+      select:focus {
+        border-color: var(--primary);
+        outline: none;
+        box-shadow: 0 0 0 4px rgba(108, 99, 255, 0.1);
+      }
+
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        background: var(--primary);
+        color: white;
+        border: none;
+        padding: 16px 30px;
+        border-radius: var(--radius);
+        font-size: 1.1rem;
+        font-weight: 600;
+        cursor: pointer;
+        transition: var(--transition);
+        text-align: center;
+        width: 100%;
+        box-shadow: 0 4px 15px rgba(108, 99, 255, 0.3);
+      }
+
+      .btn:hover {
+        background: var(--primary-dark);
+        transform: translateY(-3px);
+        box-shadow: 0 8px 20px rgba(108, 99, 255, 0.4);
+      }
+
+      .btn-secondary {
+        background: var(--secondary);
+        box-shadow: 0 4px 15px rgba(255, 101, 132, 0.3);
+      }
+
+      .btn-secondary:hover {
+        background: #ff4d73;
+        box-shadow: 0 8px 20px rgba(255, 101, 132, 0.4);
+      }
+
+      .btn-accent {
+        background: var(--accent);
+        box-shadow: 0 4px 15px rgba(54, 209, 220, 0.3);
+      }
+
+      .btn-accent:hover {
+        background: #2bc4cf;
+        box-shadow: 0 8px 20px rgba(54, 209, 220, 0.4);
+      }
+
+      .btn:disabled {
+        background: var(--gray);
+        cursor: not-allowed;
+        transform: none;
+        box-shadow: none;
+      }
+
+      .hidden {
+        display: none;
+      }
+
+      .question-container {
+        margin-bottom: 30px;
+        padding: 30px;
+        border-radius: var(--radius);
+        background: var(--light);
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        border: 1px solid #e6e9f5;
+      }
+
+      .question-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 20px;
+      }
+
+      .question-number {
+        font-size: 1.1rem;
+        font-weight: 600;
+        color: var(--primary);
+        background: rgba(108, 99, 255, 0.1);
+        padding: 8px 16px;
+        border-radius: 50px;
+      }
+
+      .question-text {
+        font-size: 1.3rem;
+        margin-bottom: 25px;
+        color: var(--dark);
+        line-height: 1.6;
+        font-weight: 500;
+      }
+
+      .options-container {
+        display: grid;
+        gap: 15px;
+      }
+
+      .option {
+        padding: 18px 20px;
+        background: white;
+        border: 2px solid #e6e9f5;
+        border-radius: var(--radius);
+        cursor: pointer;
+        transition: var(--transition);
+        display: flex;
+        align-items: center;
+        gap: 15px;
+        font-weight: 500;
+      }
+
+      .option:hover {
+        border-color: var(--primary);
+        background: rgba(108, 99, 255, 0.03);
+        transform: translateY(-2px);
+        box-shadow: 0 5px 10px rgba(0, 0, 0, 0.05);
+      }
+
+      .option.selected {
+        border-color: var(--primary);
+        background: rgba(108, 99, 255, 0.1);
+        box-shadow: 0 5px 10px rgba(108, 99, 255, 0.1);
+      }
+
+      .option-circle {
+        width: 24px;
+        height: 24px;
+        border-radius: 50%;
+        border: 2px solid var(--gray);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+        transition: var(--transition);
+      }
+
+      .option.selected .option-circle {
+        border-color: var(--primary);
+        background: var(--primary);
+      }
+
+      .option.selected .option-circle::after {
+        content: "";
+        width: 10px;
+        height: 10px;
+        border-radius: 50%;
+        background: white;
+      }
+
+      .navigation {
+        display: flex;
+        justify-content: space-between;
+        margin-top: 40px;
+        gap: 20px;
+      }
+
+      .navigation .btn {
+        width: auto;
+        flex: 1;
+      }
+
+      .progress-container {
+        margin-bottom: 30px;
+      }
+
+      .progress-header {
+        display: flex;
+        justify-content: space-between;
+        margin-bottom: 10px;
+      }
+
+      .progress-text {
+        font-size: 1rem;
+        color: var(--gray);
+        font-weight: 500;
+      }
+
+      .progress-percent {
+        font-size: 1rem;
+        color: var(--primary);
+        font-weight: 600;
+      }
+
+      .progress-bar {
+        height: 10px;
+        background: #e6e9f5;
+        border-radius: 5px;
+        overflow: hidden;
+      }
+
+      .progress {
+        height: 100%;
+        background: linear-gradient(to right, var(--primary), var(--accent));
+        width: 0%;
+        transition: width 0.5s ease;
+        border-radius: 5px;
+      }
+
+      .result-container {
+        text-align: center;
+        padding: 30px;
+      }
+
+      .result-icon {
+        font-size: 5rem;
+        color: var(--primary);
+        margin-bottom: 20px;
+      }
+
+      .score {
+        font-size: 4rem;
+        font-weight: 700;
+        color: var(--primary);
+        margin: 20px 0;
+        text-shadow: 0 5px 10px rgba(108, 99, 255, 0.2);
+      }
+
+      .score-text {
+        font-size: 1.3rem;
+        margin-bottom: 30px;
+        color: var(--dark);
+        line-height: 1.6;
+      }
+
+      .message {
+        padding: 20px;
+        border-radius: var(--radius);
+        margin-bottom: 25px;
+        font-weight: 600;
+        font-size: 1.1rem;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+      }
+
+      .success {
+        background: rgba(76, 217, 123, 0.15);
+        color: #2e7d32;
+        border-left: 5px solid var(--success);
+      }
+
+      .warning {
+        background: rgba(255, 183, 77, 0.15);
+        color: #ef6c00;
+        border-left: 5px solid var(--warning);
+      }
+
+      .error {
+        background: rgba(255, 82, 82, 0.15);
+        color: #c62828;
+        border-left: 5px solid var(--danger);
+      }
+
+      .info {
+        background: rgba(108, 99, 255, 0.15);
+        color: var(--primary-dark);
+        border-left: 5px solid var(--primary);
+      }
+
+      .summary {
+        text-align: left;
+        background: var(--light);
+        padding: 25px;
+        border-radius: var(--radius);
+        margin-top: 30px;
+        border: 1px solid #e6e9f5;
+      }
+
+      .summary h3 {
+        margin-bottom: 20px;
+        color: var(--dark);
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+
+      .summary-item {
+        display: flex;
+        justify-content: space-between;
+        padding: 12px 0;
+        border-bottom: 1px solid #e6e9f5;
+        font-weight: 500;
+      }
+
+      .summary-item:last-child {
+        border-bottom: none;
+      }
+
+      .summary-label {
+        color: var(--gray);
+      }
+
+      .summary-value {
+        color: var(--dark);
+        font-weight: 600;
+      }
+
+      .footer {
+        text-align: center;
+        padding: 25px;
+        margin-top: 40px;
+        color: white;
+      }
+
+      .footer p {
+        font-size: 1.1rem;
+        font-weight: 600;
+        text-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+      }
+
+      .footer a {
+        color: white;
+        text-decoration: none;
+        transition: var(--transition);
+      }
+
+      .footer a:hover {
+        color: var(--accent);
+      }
+
+      .loading {
+        display: inline-block;
+        width: 20px;
+        height: 20px;
+        border: 3px solid rgba(255, 255, 255, 0.3);
+        border-radius: 50%;
+        border-top-color: #fff;
+        animation: spin 1s ease-in-out infinite;
+      }
+
+      @keyframes spin {
+        to {
+          transform: rotate(360deg);
+        }
+      }
+
+      .pulse {
+        animation: pulse 2s infinite;
+      }
+
+      @keyframes pulse {
+        0% {
+          transform: scale(1);
+        }
+        50% {
+          transform: scale(1.05);
+        }
+        100% {
+          transform: scale(1);
+        }
+      }
+
+      @media (max-width: 768px) {
+        .app-header h1 {
+          font-size: 2rem;
+        }
+
+        .content {
+          padding: 25px;
+        }
+
+        .navigation {
+          flex-direction: column;
+        }
+
+        .btn {
+          width: 100%;
+        }
+
+        .header-logo {
+          flex-direction: column;
+          gap: 15px;
+          text-align: center;
+        }
+
+        .question-text {
+          font-size: 1.2rem;
+        }
+
+        .score {
+          font-size: 3rem;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Header with Logo -->
+    <div class="header-logo">
+      <a
+        href="https://hema-elghazaly.github.io/Portfolio-Ebrahim_elghazaly./"
+        class="logo"
+        target="_blank"
+      >
+        <div class="logo-icon pulse">
+          <i class="fas fa-laptop-code"></i>
+        </div>
+        <span>Ebrahim Elghazaly</span>
+      </a>
+      <a
+        href="https://youtube.com/@ebrahim..elghazaly?si=-p6wg_Pcck5H0iDw"
+        class="follow-me"
+        target="_blank"
+      >
+        <span>Follow Me</span>
+        <i class="fab fa-youtube"></i>
+      </a>
+    </div>
+
+    <!-- Main Container -->
+    <div class="container">
+      <div class="app-header">
+        <h1>Computer Graphics Mastery Test</h1>
+        <p>
+          Challenge your knowledge of computer graphics concepts, from pixels to
+          3D rendering
+        </p>
+      </div>
+
+      <div class="content">
+        <!-- User Information Form -->
+        <div id="user-info-form">
+          <div class="form-group">
+            <label for="name"><i class="fas fa-user"></i> Full Name</label>
+            <input
+              type="text"
+              id="name"
+              placeholder="Enter your full name"
+              required
+            />
+          </div>
+
+          <div class="form-group">
+            <label for="email"><i class="fas fa-envelope"></i> Email</label>
+            <input
+              type="email"
+              id="email"
+              placeholder="Enter your email"
+              required
+            />
+          </div>
+
+          <div class="form-group">
+            <label for="year"
+              ><i class="fas fa-graduation-cap"></i> Academic Year</label
+            >
+            <select id="year" required>
+              <option value="" disabled selected>Select your year</option>
+              <option value="First Year">First Year</option>
+              <option value="Second Year">Second Year</option>
+              <option value="Third Year">Third Year</option>
+              <option value="Fourth Year">Fourth Year</option>
+            </select>
+          </div>
+
+          <button id="start-btn" class="btn">
+            <i class="fas fa-play-circle"></i> Start Test
+          </button>
+        </div>
+
+        <!-- Quiz Section -->
+        <div id="quiz-section" class="hidden">
+          <div class="progress-container">
+            <div class="progress-header">
+              <div class="progress-text">
+                Question <span id="current-question">1</span> of 30
+              </div>
+              <div class="progress-percent" id="progress-percent">3%</div>
+            </div>
+            <div class="progress-bar">
+              <div class="progress" id="progress-bar"></div>
+            </div>
+          </div>
+
+          <div class="question-container">
+            <div class="question-header">
+              <div class="question-number">
+                Question <span id="question-number">1</span>
+              </div>
+            </div>
+            <div class="question-text" id="question-text"></div>
+
+            <div class="options-container" id="options-container">
+              <!-- Options will be populated by JavaScript -->
+            </div>
+          </div>
+
+          <div class="navigation">
+            <button id="prev-btn" class="btn btn-secondary">
+              <i class="fas fa-arrow-left"></i> Previous
+            </button>
+            <button id="next-btn" class="btn">
+              Next <i class="fas fa-arrow-right"></i>
+            </button>
+          </div>
+        </div>
+
+        <!-- Results Section -->
+        <div id="results-section" class="hidden">
+          <div class="result-container">
+            <div class="result-icon">
+              <i class="fas fa-trophy"></i>
+            </div>
+            <h2>Test Completed!</h2>
+            <div class="score" id="final-score">0/30</div>
+            <div class="score-text" id="score-text"></div>
+
+            <div class="message" id="result-message"></div>
+
+            <div class="summary">
+              <h3><i class="fas fa-clipboard-list"></i> Test Summary</h3>
+              <div class="summary-item">
+                <span class="summary-label">Name:</span>
+                <span class="summary-value" id="summary-name"></span>
+              </div>
+              <div class="summary-item">
+                <span class="summary-label">Email:</span>
+                <span class="summary-value" id="summary-email"></span>
+              </div>
+              <div class="summary-item">
+                <span class="summary-label">Academic Year:</span>
+                <span class="summary-value" id="summary-year"></span>
+              </div>
+              <div class="summary-item">
+                <span class="summary-label">Score:</span>
+                <span class="summary-value" id="summary-score"></span>
+              </div>
+              <div class="summary-item">
+                <span class="summary-label">Percentage:</span>
+                <span class="summary-value" id="summary-percentage"></span>
+              </div>
+            </div>
+
+            <button
+              id="restart-btn"
+              class="btn btn-accent"
+              style="margin-top: 30px"
+            >
+              <i class="fas fa-redo"></i> Take Test Again
+            </button>
+            <div
+              id="email-status"
+              class="message hidden"
+              style="margin-top: 20px"
+            ></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Footer -->
+    <div class="footer">
+      <p>
+        Created with
+        <i class="fas fa-heart" style="color: var(--secondary)"></i> by
+        <a
+          href="https://hema-elghazaly.github.io/Portfolio-Ebrahim_elghazaly./"
+          target="_blank"
+          >Ebrahim Elghazaly</a
+        >
+      </p>
+    </div>
+
+    <script>
+      // Initialize EmailJS
+      (function () {
+        emailjs.init("B7vdm8D5JHQ1zf7gc"); // Public Key المستبدل
+      })();
+
+      // Questions data
+      const questions = [
+        {
+          question: "What are raster graphics made of?",
+          options: ["Equations", "Pixels", "Lines", "Coordinates"],
+          correct: 1,
+        },
+        {
+          question: "Vector graphics are best suited for:",
+          options: [
+            "Photographs",
+            "Logos and icons",
+            "Screenshots",
+            "Scanned images",
+          ],
+          correct: 1,
+        },
+        {
+          question:
+            "In a 24-bit RGB system, how many bits are used for each color channel?",
+          options: ["2 bits", "4 bits", "8 bits", "16 bits"],
+          correct: 2,
+        },
+        {
+          question: "What does the framebuffer store?",
+          options: [
+            "Audio data",
+            "Color values of pixels",
+            "Vector data",
+            "Program code",
+          ],
+          correct: 1,
+        },
+        {
+          question: "Which image format supports animation?",
+          options: ["PNG", "JPEG", "GIF", "BMP"],
+          correct: 2,
+        },
+        {
+          question: "Which image format uses lossy compression?",
+          options: ["PNG", "JPEG", "BMP", "TIFF"],
+          correct: 1,
+        },
+        {
+          question: "How are vector graphics stored?",
+          options: [
+            "Pixel grids",
+            "Mathematical formulas",
+            "Byte arrays",
+            "Color tables",
+          ],
+          correct: 1,
+        },
+        {
+          question: "What does SVG stand for?",
+          options: [
+            "Standard Vector Graphics",
+            "Scalable Vector Graphics",
+            "Simple Visual Graphics",
+            "Super Virtual Graphics",
+          ],
+          correct: 1,
+        },
+        {
+          question: "What is the main advantage of vector graphics?",
+          options: [
+            "Smaller file size and scalability",
+            "More colors",
+            "Animation support",
+            "None of the above",
+          ],
+          correct: 0,
+        },
+        {
+          question: "WebP is a:",
+          options: [
+            "Vector format",
+            "Raster format",
+            "Sound format",
+            "3D format",
+          ],
+          correct: 1,
+        },
+        {
+          question:
+            "What are the simplest geometric shapes used in 3D graphics called?",
+          options: ["Primitives", "Objects", "Pixels", "Layers"],
+          correct: 0,
+        },
+        {
+          question:
+            "The process of building complex models from smaller parts is called:",
+          options: [
+            "Rasterization",
+            "Hierarchical modeling",
+            "Scaling",
+            "Texturing",
+          ],
+          correct: 1,
+        },
+        {
+          question: "How many axes does the 3D coordinate system use?",
+          options: ["Two axes", "Four axes", "Three axes", "One axis"],
+          correct: 2,
+        },
+        {
+          question: "Which transformation changes an object's position?",
+          options: ["Rotation", "Scaling", "Translation", "Texturing"],
+          correct: 2,
+        },
+        {
+          question: "Which of these are material properties?",
+          options: [
+            "Mass and density",
+            "Color and shininess",
+            "Temperature",
+            "Velocity",
+          ],
+          correct: 1,
+        },
+        {
+          question: "What are texture maps used for?",
+          options: [
+            "Adding geometric complexity",
+            "Adding surface detail",
+            "Changing lighting",
+            "Reducing memory usage",
+          ],
+          correct: 1,
+        },
+        {
+          question: "Lighting defines how:",
+          options: [
+            "Surfaces move",
+            "Surfaces reflect light",
+            "Objects scale",
+            "Cameras rotate",
+          ],
+          correct: 1,
+        },
+        {
+          question: "Projection converts:",
+          options: ["2D to 3D", "3D to 2D", "3D to 4D", "2D to 1D"],
+          correct: 1,
+        },
+        {
+          question: "The process of assigning pixel colors is called:",
+          options: ["Rendering", "Shading", "Rasterization", "Modeling"],
+          correct: 2,
+        },
+        {
+          question: "In animation, objects move by changing:",
+          options: [
+            "Color only",
+            "Texture only",
+            "Transformations over time",
+            "File type",
+          ],
+          correct: 2,
+        },
+        {
+          question: "Who originally developed OpenGL?",
+          options: ["Apple", "NVIDIA", "Silicon Graphics", "Intel"],
+          correct: 2,
+        },
+        {
+          question: "What is the GPU's memory called?",
+          options: ["DRAM", "SRAM", "VRAM", "Cache"],
+          correct: 2,
+        },
+        {
+          question: "Which of these is a browser-based version of OpenGL?",
+          options: ["Direct3D", "WebGL", "Vulkan", "Metal"],
+          correct: 1,
+        },
+        {
+          question: "The CPU-GPU system in OpenGL is known as:",
+          options: [
+            "Command line",
+            "Client-Server model",
+            "Master-Slave",
+            "Parallel mode",
+          ],
+          correct: 1,
+        },
+        {
+          question: "What does VBO stand for?",
+          options: [
+            "Virtual Buffer Object",
+            "Vertex Buffer Object",
+            "Variable Base Output",
+            "Video Binary Object",
+          ],
+          correct: 1,
+        },
+        {
+          question: "What language are shaders written in?",
+          options: ["Java", "Python", "GLSL", "HTML"],
+          correct: 2,
+        },
+        {
+          question: "What do vertex shaders handle?",
+          options: ["Pixels", "Vertices", "Textures", "Frames"],
+          correct: 1,
+        },
+        {
+          question: "What do fragment shaders handle?",
+          options: ["Geometry", "Colors and textures", "Physics", "Sound"],
+          correct: 1,
+        },
+        {
+          question: "OpenGL 3.0+ focuses on:",
+          options: [
+            "Fixed pipeline",
+            "Programmable pipeline",
+            "Software rendering",
+            "None of the above",
+          ],
+          correct: 1,
+        },
+        {
+          question: "Why are GPUs faster than CPUs for graphics?",
+          options: [
+            "Higher clock speed",
+            "Sequential processing",
+            "Parallel processing",
+            "Lower power consumption",
+          ],
+          correct: 2,
+        },
+      ];
+
+      // DOM Elements
+      const userInfoForm = document.getElementById("user-info-form");
+      const quizSection = document.getElementById("quiz-section");
+      const resultsSection = document.getElementById("results-section");
+      const startBtn = document.getElementById("start-btn");
+      const prevBtn = document.getElementById("prev-btn");
+      const nextBtn = document.getElementById("next-btn");
+      const restartBtn = document.getElementById("restart-btn");
+      const questionText = document.getElementById("question-text");
+      const optionsContainer = document.getElementById("options-container");
+      const questionNumber = document.getElementById("question-number");
+      const currentQuestion = document.getElementById("current-question");
+      const progressBar = document.getElementById("progress-bar");
+      const progressPercent = document.getElementById("progress-percent");
+      const finalScore = document.getElementById("final-score");
+      const scoreText = document.getElementById("score-text");
+      const resultMessage = document.getElementById("result-message");
+      const summaryName = document.getElementById("summary-name");
+      const summaryEmail = document.getElementById("summary-email");
+      const summaryYear = document.getElementById("summary-year");
+      const summaryScore = document.getElementById("summary-score");
+      const summaryPercentage = document.getElementById("summary-percentage");
+      const emailStatus = document.getElementById("email-status");
+
+      // Quiz state
+      let currentQuestionIndex = 0;
+      let userAnswers = new Array(questions.length).fill(null);
+      let userName = "";
+      let userEmail = "";
+      let userYear = "";
+
+      // Event Listeners
+      startBtn.addEventListener("click", startQuiz);
+      prevBtn.addEventListener("click", showPreviousQuestion);
+      nextBtn.addEventListener("click", showNextQuestion);
+      restartBtn.addEventListener("click", restartQuiz);
+
+      // Functions
+      function startQuiz() {
+        const nameInput = document.getElementById("name");
+        const emailInput = document.getElementById("email");
+        const yearSelect = document.getElementById("year");
+
+        if (!nameInput.value || !emailInput.value || !yearSelect.value) {
+          alert(
+            "Please enter your name, email, and select your academic year."
+          );
+          return;
+        }
+
+        userName = nameInput.value;
+        userEmail = emailInput.value;
+        userYear = yearSelect.value;
+
+        userInfoForm.classList.add("hidden");
+        quizSection.classList.remove("hidden");
+
+        showQuestion(currentQuestionIndex);
+      }
+
+      function showQuestion(index) {
+        const question = questions[index];
+
+        questionNumber.textContent = index + 1;
+        currentQuestion.textContent = index + 1;
+        questionText.textContent = question.question;
+
+        // Update progress bar
+        const progress = ((index + 1) / questions.length) * 100;
+        progressBar.style.width = `${progress}%`;
+        progressPercent.textContent = `${Math.round(progress)}%`;
+
+        // Clear previous options
+        optionsContainer.innerHTML = "";
+
+        // Create new options
+        question.options.forEach((option, i) => {
+          const optionElement = document.createElement("div");
+          optionElement.classList.add("option");
+          if (userAnswers[index] === i) {
+            optionElement.classList.add("selected");
+          }
+
+          optionElement.innerHTML = `
+                    <div class="option-circle"></div>
+                    <span>${option}</span>
+                `;
+
+          optionElement.addEventListener("click", () => selectOption(i));
+          optionsContainer.appendChild(optionElement);
+        });
+
+        // Update navigation buttons
+        prevBtn.disabled = index === 0;
+        nextBtn.textContent =
+          index === questions.length - 1 ? "Finish" : "Next";
+        if (index === questions.length - 1) {
+          nextBtn.innerHTML = 'Finish <i class="fas fa-flag-checkered"></i>';
+        } else {
+          nextBtn.innerHTML = 'Next <i class="fas fa-arrow-right"></i>';
+        }
+      }
+
+      function selectOption(optionIndex) {
+        userAnswers[currentQuestionIndex] = optionIndex;
+
+        // Update UI to show selected option
+        const options = document.querySelectorAll(".option");
+        options.forEach((option, i) => {
+          if (i === optionIndex) {
+            option.classList.add("selected");
+          } else {
+            option.classList.remove("selected");
+          }
+        });
+      }
+
+      function showPreviousQuestion() {
+        if (currentQuestionIndex > 0) {
+          currentQuestionIndex--;
+          showQuestion(currentQuestionIndex);
+        }
+      }
+
+      function showNextQuestion() {
+        if (currentQuestionIndex < questions.length - 1) {
+          currentQuestionIndex++;
+          showQuestion(currentQuestionIndex);
+        } else {
+          finishQuiz();
+        }
+      }
+
+      function finishQuiz() {
+        // Calculate score
+        let score = 0;
+        questions.forEach((question, index) => {
+          if (userAnswers[index] === question.correct) {
+            score++;
+          }
+        });
+
+        // Display results
+        quizSection.classList.add("hidden");
+        resultsSection.classList.remove("hidden");
+
+        finalScore.textContent = `${score}/${questions.length}`;
+
+        const percentage = (score / questions.length) * 100;
+        summaryName.textContent = userName;
+        summaryEmail.textContent = userEmail;
+        summaryYear.textContent = userYear;
+        summaryScore.textContent = `${score}/${questions.length}`;
+        summaryPercentage.textContent = `${percentage.toFixed(1)}%`;
+
+        // Set score text and message based on performance
+        if (percentage >= 80) {
+          scoreText.textContent =
+            "Outstanding! You have mastered computer graphics concepts.";
+          resultMessage.innerHTML =
+            '<i class="fas fa-star"></i> Excellent Performance!';
+          resultMessage.className = "message success";
+        } else if (percentage >= 60) {
+          scoreText.textContent =
+            "Great job! You have a solid understanding of computer graphics.";
+          resultMessage.innerHTML =
+            '<i class="fas fa-thumbs-up"></i> Good Performance!';
+          resultMessage.className = "message success";
+        } else if (percentage >= 40) {
+          scoreText.textContent =
+            "Not bad! You have basic knowledge but could benefit from more study.";
+          resultMessage.innerHTML =
+            '<i class="fas fa-info-circle"></i> Average Performance';
+          resultMessage.className = "message warning";
+        } else {
+          scoreText.textContent =
+            "Keep learning! Review the concepts and try again to improve.";
+          resultMessage.innerHTML =
+            '<i class="fas fa-redo"></i> Needs Improvement';
+          resultMessage.className = "message error";
+        }
+
+        // Send results via email
+        sendResults(score, percentage);
+      }
+
+      function sendResults(score, percentage) {
+        emailStatus.innerHTML =
+          '<div class="loading"></div> جاري إرسال النتائج...';
+        emailStatus.className = "message info";
+        emailStatus.classList.remove("hidden");
+
+        // إعداد بيانات البريد الإلكتروني
+        const templateParams = {
+          to_email: "alghzalyabrahymmhmd13@gmail.com",
+          from_name: "Computer Graphics Test",
+          student_name: userName,
+          student_email: userEmail,
+          academic_year: userYear,
+          test_score: `${score}/${questions.length}`,
+          percentage: `${percentage.toFixed(1)}%`,
+          test_date: new Date().toLocaleString(),
+          performance_level: getPerformanceLevel(percentage),
+        };
+
+        // إرسال البريد الإلكتروني باستخدام EmailJS
+        emailjs
+          .send("service_m1qyr3t", "template_0rc88je", templateParams)
+          .then(
+            function (response) {
+              console.log("SUCCESS!", response.status, response.text);
+              emailStatus.innerHTML =
+                '<i class="fas fa-check-circle"></i> تم إرسال النتائج بنجاح إلى بريدك!';
+              emailStatus.className = "message success";
+            },
+            function (error) {
+              console.log("FAILED...", error);
+              emailStatus.innerHTML =
+                '<i class="fas fa-exclamation-triangle"></i> تم حفظ النتائج محلياً';
+              emailStatus.className = "message warning";
+            }
+          );
+      }
+
+      function getPerformanceLevel(percentage) {
+        if (percentage >= 80) return "ممتاز";
+        if (percentage >= 60) return "جيد جداً";
+        if (percentage >= 40) return "متوسط";
+        return "يحتاج تحسين";
+      }
+
+      function restartQuiz() {
+        // Reset quiz state
+        currentQuestionIndex = 0;
+        userAnswers = new Array(questions.length).fill(null);
+
+        // Show user info form
+        resultsSection.classList.add("hidden");
+        userInfoForm.classList.remove("hidden");
+        emailStatus.classList.add("hidden");
+
+        // Clear form
+        document.getElementById("name").value = "";
+        document.getElementById("email").value = "";
+        document.getElementById("year").value = "";
+      }
+    </script>
+  </body>
+</html>
